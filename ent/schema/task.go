@@ -1,6 +1,12 @@
 package schema
 
-import "entgo.io/ent"
+import (
+	"time"
+
+	"entgo.io/ent"
+	"entgo.io/ent/schema/field"
+	"github.com/google/uuid"
+)
 
 // Task holds the schema definition for the Task entity.
 type Task struct {
@@ -9,7 +15,40 @@ type Task struct {
 
 // Fields of the Task.
 func (Task) Fields() []ent.Field {
-	return nil
+	return []ent.Field{
+		// id field to store each tasks unique identifier
+		field.UUID("id", uuid.UUID{}).
+			Default(uuid.New()).
+			Unique(),
+
+		// title field stores a task's heading/main idea
+		field.String("title").
+			NotEmpty().
+			MaxLen(255),
+
+		// description holds the elaboration of task details
+		field.String("description").
+			Optional().
+			MaxLen(2000),
+
+		// is completed holds the value for if a task has been done
+		field.Bool("is_completed").
+			Default(false),
+
+		// is deleted field holds a boolean for soft deletion (to be changed later for a nullable timestamp field)
+		field.Bool("is_deleted").
+			Default(false),
+
+		// created at holds he time the task was created
+		field.Time("created_at").
+			Default(time.Now()).
+			Immutable(),
+
+		// updated at holds the time a task was updated
+		field.Time("updated_at").
+			Default(time.Now()).
+			UpdateDefault(time.Now()),
+	}
 }
 
 // Edges of the Task.
