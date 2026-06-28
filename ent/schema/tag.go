@@ -41,6 +41,11 @@ func (Tag) Fields() []ent.Field {
 		field.Time("updated_at").
 			Default(time.Now()).
 			UpdateDefault(time.Now()),
+
+		// deleted at nillable field allows for soft deletion of the user record, by storing a timestamp when deleted and nil when not
+		field.Time("deleted_at").
+			Optional().
+			Nillable(),
 	}
 }
 

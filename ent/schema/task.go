@@ -36,9 +36,10 @@ func (Task) Fields() []ent.Field {
 		field.Bool("is_completed").
 			Default(false),
 
-		// is deleted field holds a boolean for soft deletion (to be changed later for a nullable timestamp field)
-		field.Bool("is_deleted").
-			Default(false),
+		// deleted at nillable field allows for soft deletion of the user record, by storing a timestamp when deleted and nil when not
+		field.Time("deleted_at").
+			Optional().
+			Nillable(),
 
 		// created at holds he time the task was created
 		field.Time("created_at").
