@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"entgo.io/ent"
+	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
 )
@@ -53,5 +54,14 @@ func (Task) Fields() []ent.Field {
 
 // Edges of the Task.
 func (Task) Edges() []ent.Edge {
-	return nil
+	return []ent.Edge{
+		// inverse edge representing a many-to-one relationship between tasks and their designated user/owner
+		edge.From("owner", User.Type).
+			Ref("tasks").
+			Unique().   // ensures that each task can only have one owner
+			Required(), // ensures that a task cannot be created without an owner
+
+		// edge case representing a many-to-many relationship between tasks and tags
+		edge.To("tag", Tag.Type),
+	}
 }

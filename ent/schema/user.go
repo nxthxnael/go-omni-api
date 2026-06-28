@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"entgo.io/ent"
+	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
 )
@@ -65,5 +66,11 @@ func (User) Fields() []ent.Field {
 
 // Edges of the User.
 func (User) Edges() []ent.Edge {
-	return nil
+	return []ent.Edge{
+		// edge case representing the one-to-many relationship between users and tasks
+		edge.To("tasks", Task.Type),
+
+		// edge case representing the one-to-many relationship between users and tags
+		edge.To("tags", Tag.Type),
+	}
 }

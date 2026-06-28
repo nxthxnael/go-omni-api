@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"entgo.io/ent"
+	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
 )
@@ -45,5 +46,15 @@ func (Tag) Fields() []ent.Field {
 
 // Edges of the Tag.
 func (Tag) Edges() []ent.Edge {
-	return nil
+	return []ent.Edge{
+		// inverse edge representing a many-to-one relationship, where each task belongs to one user
+		edge.From("owner", User.Type).
+			Ref("tags").
+			Unique().
+			Required(),
+
+		// inverse edge representing a many-to-many relationship between tags and tasks
+		edge.From("tasks", Task.Type).
+			Ref("tags"),
+	}
 }
