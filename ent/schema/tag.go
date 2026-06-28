@@ -20,7 +20,7 @@ func (Tag) Fields() []ent.Field {
 	return []ent.Field{
 		// id holds unique identifier for a tag
 		field.UUID("id", uuid.UUID{}).
-			Default(uuid.New()).
+			Default(uuid.New).
 			Unique(),
 
 		// name holds the tag name
@@ -35,12 +35,12 @@ func (Tag) Fields() []ent.Field {
 
 		// created at holds the time when a tag was created
 		field.Time("created_at").
-			Default(time.Now()),
+			Default(time.Now),
 
 		// updated at holds the time at which a tag was updated
 		field.Time("updated_at").
-			Default(time.Now()).
-			UpdateDefault(time.Now()),
+			Default(time.Now).
+			UpdateDefault(time.Now),
 
 		// deleted at nillable field allows for soft deletion of the user record, by storing a timestamp when deleted and nil when not
 		field.Time("deleted_at").
@@ -54,12 +54,12 @@ func (Tag) Edges() []ent.Edge {
 	return []ent.Edge{
 		// inverse edge representing a many-to-one relationship, where each task belongs to one user
 		edge.From("owner", User.Type).
-			Ref("tags").
+			Ref("tag").
 			Unique().
 			Required(),
 
 		// inverse edge representing a many-to-many relationship between tags and tasks
-		edge.From("tasks", Task.Type).
-			Ref("tags"),
+		edge.From("task", Task.Type).
+			Ref("tag"),
 	}
 }

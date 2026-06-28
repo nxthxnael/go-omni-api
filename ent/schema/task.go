@@ -19,7 +19,7 @@ func (Task) Fields() []ent.Field {
 	return []ent.Field{
 		// id field to store each tasks unique identifier
 		field.UUID("id", uuid.UUID{}).
-			Default(uuid.New()).
+			Default(uuid.New).
 			Unique(),
 
 		// title field stores a task's heading/main idea
@@ -43,13 +43,13 @@ func (Task) Fields() []ent.Field {
 
 		// created at holds he time the task was created
 		field.Time("created_at").
-			Default(time.Now()).
+			Default(time.Now).
 			Immutable(),
 
 		// updated at holds the time a task was updated
 		field.Time("updated_at").
-			Default(time.Now()).
-			UpdateDefault(time.Now()),
+			Default(time.Now).
+			UpdateDefault(time.Now),
 	}
 }
 
@@ -58,7 +58,7 @@ func (Task) Edges() []ent.Edge {
 	return []ent.Edge{
 		// inverse edge representing a many-to-one relationship between tasks and their designated user/owner
 		edge.From("owner", User.Type).
-			Ref("tasks").
+			Ref("task").
 			Unique().   // ensures that each task can only have one owner
 			Required(), // ensures that a task cannot be created without an owner
 

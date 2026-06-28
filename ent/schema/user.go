@@ -73,9 +73,9 @@ func (User) Fields() []ent.Field {
 func (User) Edges() []ent.Edge {
 	return []ent.Edge{
 		// edge case representing the one-to-many relationship between users and tasks
-		edge.To("tasks", Task.Type),
+		edge.To("task", Task.Type),
 
 		// edge case representing the one-to-many relationship between users and tags
-		edge.To("tags", Tag.Type),
+		edge.To("tag", Tag.Type),
 	}
 }
