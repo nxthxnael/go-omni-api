@@ -1,8 +1,6 @@
 package schema
 
 import (
-	"time"
-
 	"entgo.io/ent"
 	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
@@ -12,6 +10,12 @@ import (
 // User holds the schema definition for the User entity.
 type User struct {
 	ent.Schema
+}
+
+func (User) Mixin() []ent.Mixin {
+	return []ent.Mixin{
+		AuditMixin{},
+	}
 }
 
 // Fields of the User.
@@ -52,20 +56,8 @@ func (User) Fields() []ent.Field {
 		field.String("avatar").
 			Optional(), // tells the db that this can be NULL
 
-		// created at field holds the time when the user account was created
-		field.Time("created_at").
-			Default(time.Now). // sets the time automatically when created
-			Immutable(),       // ensures that once created, it can't change
-
-		// updated at holds the time at which any user details were updated
-		field.Time("updated_at").
-			Default(time.Now).
-			UpdateDefault(time.Now),
-
-		// deleted at nillable field allows for soft deletion of the user record
-		field.Time("deleted_at").
-			Optional().
-			Nillable(), // apart from just being optional a nillable field ensures one must distinguish between an empty string "" and a database Null
+		// NOTE: deleted_at, created_at, and updated_at fields have been removed
+		// because they are now supplied cleanly by the AuditMixin.
 	}
 }
 

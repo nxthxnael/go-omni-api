@@ -23,22 +23,16 @@ type TagCreate struct {
 	hooks    []Hook
 }
 
-// SetName sets the "name" field.
-func (_c *TagCreate) SetName(v string) *TagCreate {
-	_c.mutation.SetName(v)
+// SetDeletedAt sets the "deleted_at" field.
+func (_c *TagCreate) SetDeletedAt(v time.Time) *TagCreate {
+	_c.mutation.SetDeletedAt(v)
 	return _c
 }
 
-// SetColour sets the "colour" field.
-func (_c *TagCreate) SetColour(v string) *TagCreate {
-	_c.mutation.SetColour(v)
-	return _c
-}
-
-// SetNillableColour sets the "colour" field if the given value is not nil.
-func (_c *TagCreate) SetNillableColour(v *string) *TagCreate {
+// SetNillableDeletedAt sets the "deleted_at" field if the given value is not nil.
+func (_c *TagCreate) SetNillableDeletedAt(v *time.Time) *TagCreate {
 	if v != nil {
-		_c.SetColour(*v)
+		_c.SetDeletedAt(*v)
 	}
 	return _c
 }
@@ -71,16 +65,22 @@ func (_c *TagCreate) SetNillableUpdatedAt(v *time.Time) *TagCreate {
 	return _c
 }
 
-// SetDeletedAt sets the "deleted_at" field.
-func (_c *TagCreate) SetDeletedAt(v time.Time) *TagCreate {
-	_c.mutation.SetDeletedAt(v)
+// SetName sets the "name" field.
+func (_c *TagCreate) SetName(v string) *TagCreate {
+	_c.mutation.SetName(v)
 	return _c
 }
 
-// SetNillableDeletedAt sets the "deleted_at" field if the given value is not nil.
-func (_c *TagCreate) SetNillableDeletedAt(v *time.Time) *TagCreate {
+// SetColour sets the "colour" field.
+func (_c *TagCreate) SetColour(v string) *TagCreate {
+	_c.mutation.SetColour(v)
+	return _c
+}
+
+// SetNillableColour sets the "colour" field if the given value is not nil.
+func (_c *TagCreate) SetNillableColour(v *string) *TagCreate {
 	if v != nil {
-		_c.SetDeletedAt(*v)
+		_c.SetColour(*v)
 	}
 	return _c
 }
@@ -176,6 +176,12 @@ func (_c *TagCreate) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_c *TagCreate) check() error {
+	if _, ok := _c.mutation.CreatedAt(); !ok {
+		return &ValidationError{Name: "created_at", err: errors.New(`ent: missing required field "Tag.created_at"`)}
+	}
+	if _, ok := _c.mutation.UpdatedAt(); !ok {
+		return &ValidationError{Name: "updated_at", err: errors.New(`ent: missing required field "Tag.updated_at"`)}
+	}
 	if _, ok := _c.mutation.Name(); !ok {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "Tag.name"`)}
 	}
@@ -188,12 +194,6 @@ func (_c *TagCreate) check() error {
 		if err := tag.ColourValidator(v); err != nil {
 			return &ValidationError{Name: "colour", err: fmt.Errorf(`ent: validator failed for field "Tag.colour": %w`, err)}
 		}
-	}
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		return &ValidationError{Name: "created_at", err: errors.New(`ent: missing required field "Tag.created_at"`)}
-	}
-	if _, ok := _c.mutation.UpdatedAt(); !ok {
-		return &ValidationError{Name: "updated_at", err: errors.New(`ent: missing required field "Tag.updated_at"`)}
 	}
 	if len(_c.mutation.OwnerIDs()) == 0 {
 		return &ValidationError{Name: "owner", err: errors.New(`ent: missing required edge "Tag.owner"`)}
@@ -233,13 +233,9 @@ func (_c *TagCreate) createSpec() (*Tag, *sqlgraph.CreateSpec) {
 		_node.ID = id
 		_spec.ID.Value = &id
 	}
-	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(tag.FieldName, field.TypeString, value)
-		_node.Name = value
-	}
-	if value, ok := _c.mutation.Colour(); ok {
-		_spec.SetField(tag.FieldColour, field.TypeString, value)
-		_node.Colour = value
+	if value, ok := _c.mutation.DeletedAt(); ok {
+		_spec.SetField(tag.FieldDeletedAt, field.TypeTime, value)
+		_node.DeletedAt = &value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
 		_spec.SetField(tag.FieldCreatedAt, field.TypeTime, value)
@@ -249,9 +245,13 @@ func (_c *TagCreate) createSpec() (*Tag, *sqlgraph.CreateSpec) {
 		_spec.SetField(tag.FieldUpdatedAt, field.TypeTime, value)
 		_node.UpdatedAt = value
 	}
-	if value, ok := _c.mutation.DeletedAt(); ok {
-		_spec.SetField(tag.FieldDeletedAt, field.TypeTime, value)
-		_node.DeletedAt = &value
+	if value, ok := _c.mutation.Name(); ok {
+		_spec.SetField(tag.FieldName, field.TypeString, value)
+		_node.Name = value
+	}
+	if value, ok := _c.mutation.Colour(); ok {
+		_spec.SetField(tag.FieldColour, field.TypeString, value)
+		_node.Colour = value
 	}
 	if nodes := _c.mutation.OwnerIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{

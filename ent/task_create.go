@@ -23,40 +23,6 @@ type TaskCreate struct {
 	hooks    []Hook
 }
 
-// SetTitle sets the "title" field.
-func (_c *TaskCreate) SetTitle(v string) *TaskCreate {
-	_c.mutation.SetTitle(v)
-	return _c
-}
-
-// SetDescription sets the "description" field.
-func (_c *TaskCreate) SetDescription(v string) *TaskCreate {
-	_c.mutation.SetDescription(v)
-	return _c
-}
-
-// SetNillableDescription sets the "description" field if the given value is not nil.
-func (_c *TaskCreate) SetNillableDescription(v *string) *TaskCreate {
-	if v != nil {
-		_c.SetDescription(*v)
-	}
-	return _c
-}
-
-// SetIsCompleted sets the "is_completed" field.
-func (_c *TaskCreate) SetIsCompleted(v bool) *TaskCreate {
-	_c.mutation.SetIsCompleted(v)
-	return _c
-}
-
-// SetNillableIsCompleted sets the "is_completed" field if the given value is not nil.
-func (_c *TaskCreate) SetNillableIsCompleted(v *bool) *TaskCreate {
-	if v != nil {
-		_c.SetIsCompleted(*v)
-	}
-	return _c
-}
-
 // SetDeletedAt sets the "deleted_at" field.
 func (_c *TaskCreate) SetDeletedAt(v time.Time) *TaskCreate {
 	_c.mutation.SetDeletedAt(v)
@@ -95,6 +61,40 @@ func (_c *TaskCreate) SetUpdatedAt(v time.Time) *TaskCreate {
 func (_c *TaskCreate) SetNillableUpdatedAt(v *time.Time) *TaskCreate {
 	if v != nil {
 		_c.SetUpdatedAt(*v)
+	}
+	return _c
+}
+
+// SetTitle sets the "title" field.
+func (_c *TaskCreate) SetTitle(v string) *TaskCreate {
+	_c.mutation.SetTitle(v)
+	return _c
+}
+
+// SetDescription sets the "description" field.
+func (_c *TaskCreate) SetDescription(v string) *TaskCreate {
+	_c.mutation.SetDescription(v)
+	return _c
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_c *TaskCreate) SetNillableDescription(v *string) *TaskCreate {
+	if v != nil {
+		_c.SetDescription(*v)
+	}
+	return _c
+}
+
+// SetIsCompleted sets the "is_completed" field.
+func (_c *TaskCreate) SetIsCompleted(v bool) *TaskCreate {
+	_c.mutation.SetIsCompleted(v)
+	return _c
+}
+
+// SetNillableIsCompleted sets the "is_completed" field if the given value is not nil.
+func (_c *TaskCreate) SetNillableIsCompleted(v *bool) *TaskCreate {
+	if v != nil {
+		_c.SetIsCompleted(*v)
 	}
 	return _c
 }
@@ -174,10 +174,6 @@ func (_c *TaskCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *TaskCreate) defaults() {
-	if _, ok := _c.mutation.IsCompleted(); !ok {
-		v := task.DefaultIsCompleted
-		_c.mutation.SetIsCompleted(v)
-	}
 	if _, ok := _c.mutation.CreatedAt(); !ok {
 		v := task.DefaultCreatedAt()
 		_c.mutation.SetCreatedAt(v)
@@ -185,6 +181,10 @@ func (_c *TaskCreate) defaults() {
 	if _, ok := _c.mutation.UpdatedAt(); !ok {
 		v := task.DefaultUpdatedAt()
 		_c.mutation.SetUpdatedAt(v)
+	}
+	if _, ok := _c.mutation.IsCompleted(); !ok {
+		v := task.DefaultIsCompleted
+		_c.mutation.SetIsCompleted(v)
 	}
 	if _, ok := _c.mutation.ID(); !ok {
 		v := task.DefaultID()
@@ -194,6 +194,12 @@ func (_c *TaskCreate) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_c *TaskCreate) check() error {
+	if _, ok := _c.mutation.CreatedAt(); !ok {
+		return &ValidationError{Name: "created_at", err: errors.New(`ent: missing required field "Task.created_at"`)}
+	}
+	if _, ok := _c.mutation.UpdatedAt(); !ok {
+		return &ValidationError{Name: "updated_at", err: errors.New(`ent: missing required field "Task.updated_at"`)}
+	}
 	if _, ok := _c.mutation.Title(); !ok {
 		return &ValidationError{Name: "title", err: errors.New(`ent: missing required field "Task.title"`)}
 	}
@@ -209,12 +215,6 @@ func (_c *TaskCreate) check() error {
 	}
 	if _, ok := _c.mutation.IsCompleted(); !ok {
 		return &ValidationError{Name: "is_completed", err: errors.New(`ent: missing required field "Task.is_completed"`)}
-	}
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		return &ValidationError{Name: "created_at", err: errors.New(`ent: missing required field "Task.created_at"`)}
-	}
-	if _, ok := _c.mutation.UpdatedAt(); !ok {
-		return &ValidationError{Name: "updated_at", err: errors.New(`ent: missing required field "Task.updated_at"`)}
 	}
 	if len(_c.mutation.OwnerIDs()) == 0 {
 		return &ValidationError{Name: "owner", err: errors.New(`ent: missing required edge "Task.owner"`)}
@@ -254,18 +254,6 @@ func (_c *TaskCreate) createSpec() (*Task, *sqlgraph.CreateSpec) {
 		_node.ID = id
 		_spec.ID.Value = &id
 	}
-	if value, ok := _c.mutation.Title(); ok {
-		_spec.SetField(task.FieldTitle, field.TypeString, value)
-		_node.Title = value
-	}
-	if value, ok := _c.mutation.Description(); ok {
-		_spec.SetField(task.FieldDescription, field.TypeString, value)
-		_node.Description = value
-	}
-	if value, ok := _c.mutation.IsCompleted(); ok {
-		_spec.SetField(task.FieldIsCompleted, field.TypeBool, value)
-		_node.IsCompleted = value
-	}
 	if value, ok := _c.mutation.DeletedAt(); ok {
 		_spec.SetField(task.FieldDeletedAt, field.TypeTime, value)
 		_node.DeletedAt = &value
@@ -277,6 +265,18 @@ func (_c *TaskCreate) createSpec() (*Task, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.UpdatedAt(); ok {
 		_spec.SetField(task.FieldUpdatedAt, field.TypeTime, value)
 		_node.UpdatedAt = value
+	}
+	if value, ok := _c.mutation.Title(); ok {
+		_spec.SetField(task.FieldTitle, field.TypeString, value)
+		_node.Title = value
+	}
+	if value, ok := _c.mutation.Description(); ok {
+		_spec.SetField(task.FieldDescription, field.TypeString, value)
+		_node.Description = value
+	}
+	if value, ok := _c.mutation.IsCompleted(); ok {
+		_spec.SetField(task.FieldIsCompleted, field.TypeBool, value)
+		_node.IsCompleted = value
 	}
 	if nodes := _c.mutation.OwnerIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{

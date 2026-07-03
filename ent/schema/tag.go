@@ -2,7 +2,6 @@ package schema
 
 import (
 	"regexp"
-	"time"
 
 	"entgo.io/ent"
 	"entgo.io/ent/schema/edge"
@@ -13,6 +12,12 @@ import (
 // Tag holds the schema definition for the Tag entity.
 type Tag struct {
 	ent.Schema
+}
+
+func (Tag) Mixin() []ent.Mixin {
+	return []ent.Mixin{
+		AuditMixin{},
+	}
 }
 
 // Fields of the Tag.
@@ -33,19 +38,7 @@ func (Tag) Fields() []ent.Field {
 			Match(regexp.MustCompile(`^#(?:[0-9a-fA-F]{3}|[0-9a-fA]{6})$`)).
 			Optional(),
 
-		// created at holds the time when a tag was created
-		field.Time("created_at").
-			Default(time.Now),
-
-		// updated at holds the time at which a tag was updated
-		field.Time("updated_at").
-			Default(time.Now).
-			UpdateDefault(time.Now),
-
-		// deleted at nillable field allows for soft deletion of the user record, by storing a timestamp when deleted and nil when not
-		field.Time("deleted_at").
-			Optional().
-			Nillable(),
+		// created_at, updated_at and deleted_at are represented in the AuditMixin
 	}
 }
 

@@ -1,8 +1,6 @@
 package schema
 
 import (
-	"time"
-
 	"entgo.io/ent"
 	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
@@ -12,6 +10,12 @@ import (
 // Task holds the schema definition for the Task entity.
 type Task struct {
 	ent.Schema
+}
+
+func (Task) Mixin() []ent.Mixin {
+	return []ent.Mixin{
+		AuditMixin{},
+	}
 }
 
 // Fields of the Task.
@@ -36,20 +40,7 @@ func (Task) Fields() []ent.Field {
 		field.Bool("is_completed").
 			Default(false),
 
-		// deleted at nillable field allows for soft deletion of the user record, by storing a timestamp when deleted and nil when not
-		field.Time("deleted_at").
-			Optional().
-			Nillable(),
-
-		// created at holds he time the task was created
-		field.Time("created_at").
-			Default(time.Now).
-			Immutable(),
-
-		// updated at holds the time a task was updated
-		field.Time("updated_at").
-			Default(time.Now).
-			UpdateDefault(time.Now),
+		// created_at, deleted_at, and updated_at are in the mixin I added
 	}
 }
 
