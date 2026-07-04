@@ -1,0 +1,38 @@
+# My comprehensive .gitignore
+
+# 1. Environment Variables & Secrets (CRITICAL)
+.env
+.env.local
+.env.*.local
+
+# 2. Go Binaries & Build Outputs
+/dist/
+/bin/
+task-api-go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# 3. OS / System Specific Files (Arch Linux / DE leftovers)
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# 4. IDEs and Code Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.zed/
+
+# 5. Optional: Testing and Coverage Outputs
+*.test
+*.out
+coverage.txt
