@@ -2,21 +2,42 @@ package service
 
 import (
 	"context"
+	"errors"
 
 	"github.com/nxthxnael/task-api-go/ent"
+	"github.com/nxthxnael/task-api-go/ent/user"
 	"golang.org/x/crypto/bcrypt"
 )
 
-type UserSevice struct {
+type UserService struct {
 	client *ent.Client
 }
 
-func NewUserService(client *ent.Client) *UserSevice {
-	return &UserSevice{client: client}
+func NewUserService(client *ent.Client) *UserService {
+	return &UserService{client: client}
 }
 
+// a custom error message for an already existing account
+var ErrUserExists = errors.New("this account already exists")
+
 // CreateUser handles the business logic for registering a user
-func (s *UserSevice) CreateUser(ctx context.Context, firstName, lastName, email, password string) (*ent.User, error) {
+func (s *UserService) CreateUser(ctx context.Context, firstName, lastName, email, password string) (*ent.User, error) {
+	// check for email in the database
+	exists, err := s.client.User.
+		Query().
+		Where(user.EmailEQ(email)).
+		Exist(ctx)
+
+	// return the DB error if it goes south
+	if err != nil {
+		return nil, err
+	}
+
+	// returning the custom error if the user exists
+	if exists {
+		return nil, ErrUserExists
+	}
+
 	// secureing the password through hashing
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), 12) // using a cost 12, higher than the default(10)
 	if err != nil {
