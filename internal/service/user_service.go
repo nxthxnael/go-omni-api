@@ -14,10 +14,10 @@ type UserService struct {
 }
 
 type CreateUserInput struct {
-	firstName string
-	lastName  string
-	email     string
-	password  string
+	FirstName string
+	LastName  string
+	Email     string
+	Password  string
 }
 
 func NewUserService(client *ent.Client) *UserService {
@@ -32,7 +32,7 @@ func (s *UserService) CreateUser(ctx context.Context, input CreateUserInput) (*e
 	// check for email in the database
 	exists, err := s.client.User.
 		Query().
-		Where(user.EmailEQ(input.email)).
+		Where(user.EmailEQ(input.Email)).
 		Exist(ctx)
 
 	// return the DB error if it goes south
@@ -46,16 +46,16 @@ func (s *UserService) CreateUser(ctx context.Context, input CreateUserInput) (*e
 	}
 
 	// secureing the password through hashing
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(input.password), 12) // using a cost 12, higher than the default(10)
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(input.Password), 12) // using a cost 12, higher than the default(10)
 	if err != nil {
 		return nil, err
 	}
 
 	// saving the recieved user information to the database
 	return s.client.User.Create().
-		SetFirstName(input.firstName).
-		SetLastName(input.lastName).
-		SetEmail(input.email).
+		SetFirstName(input.FirstName).
+		SetLastName(input.LastName).
+		SetEmail(input.Email).
 		SetPassword(string(hashedPassword)).
 		Save(ctx)
 }
