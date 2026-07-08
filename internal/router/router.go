@@ -10,5 +10,6 @@ func SetupRouter(app *fiber.App, userHandler *handler.UserHandler) {
 	// create a route group for version 1 of my API
 	v1 := app.Group("/api/v1")
 
-	// TODO: Add the user registration route here
+	// the POST registration route that handles creating a new user
+	v1.Post("/users/register", userHandler.Register)
 }

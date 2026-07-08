@@ -6,6 +6,9 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/nxthxnael/task-api-go/ent"
+	"github.com/nxthxnael/task-api-go/internal/handler"
+	"github.com/nxthxnael/task-api-go/internal/router"
+	"github.com/nxthxnael/task-api-go/internal/service"
 )
 
 func setupRoutes(app *fiber.App, client *ent.Client) {
@@ -23,7 +26,7 @@ func main() {
 
 	app := fiber.New()
 
-	//read the database URL from .env variables
+	// read the database URL from .env variables
 	dbURL := os.Getenv("MIGRATION_URL")
 	if dbURL == "" {
 		log.Fatal("MIGRATION_URL environment variable is not set")
@@ -36,10 +39,14 @@ func main() {
 	}
 	defer client.Close()
 
-	//connects our server to our URLs/routes
-	setupRoutes(app, client)
+	// initialize dependency injection of core layers
+	userService := service.NewUserService(client)
+	userHandler := handler.NewUserHandler(userService)
 
-	//check environment variables for custom port, then use backup if empty
+	// connect routes to Fiber App
+	router.SetupRouter(app, userHandler)
+
+	// check environment variables for custom port, then use backup if empty
 	port := os.Getenv("PORT")
 
 	if port == "" {
