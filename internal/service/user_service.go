@@ -13,6 +13,13 @@ type UserService struct {
 	client *ent.Client
 }
 
+type CreateUserInput struct {
+	firstName string
+	lastName  string
+	email     string
+	password  string
+}
+
 func NewUserService(client *ent.Client) *UserService {
 	return &UserService{client: client}
 }
@@ -21,11 +28,11 @@ func NewUserService(client *ent.Client) *UserService {
 var ErrUserExists = errors.New("this account already exists")
 
 // CreateUser handles the business logic for registering a user
-func (s *UserService) CreateUser(ctx context.Context, firstName, lastName, email, password string) (*ent.User, error) {
+func (s *UserService) CreateUser(ctx context.Context, input CreateUserInput) (*ent.User, error) {
 	// check for email in the database
 	exists, err := s.client.User.
 		Query().
-		Where(user.EmailEQ(email)).
+		Where(user.EmailEQ(input.email)).
 		Exist(ctx)
 
 	// return the DB error if it goes south
@@ -39,16 +46,16 @@ func (s *UserService) CreateUser(ctx context.Context, firstName, lastName, email
 	}
 
 	// secureing the password through hashing
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), 12) // using a cost 12, higher than the default(10)
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(input.password), 12) // using a cost 12, higher than the default(10)
 	if err != nil {
 		return nil, err
 	}
 
 	// saving the recieved user information to the database
 	return s.client.User.Create().
-		SetFirstName(firstName).
-		SetLastName(lastName).
-		SetEmail(email).
+		SetFirstName(input.firstName).
+		SetLastName(input.lastName).
+		SetEmail(input.email).
 		SetPassword(string(hashedPassword)).
 		Save(ctx)
 }
