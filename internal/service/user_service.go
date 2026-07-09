@@ -66,4 +66,17 @@ func (s *UserService) CreateUser(ctx context.Context, input CreateUserInput) (*e
 }
 
 // AuthenticateUser handles all business logic related to a user logging in
-func (s *UserService) AuthenticateUser(ctx context.Context)
+func (s *UserService) AuthenticateUser(ctx context.Context, input LoginUserInput) {
+	// look up user by email
+	u, err := s.client.User.
+		Query().
+		Where(user.EmailEQ(input.Email)).
+		Only(ctx)
+
+	// TODO: handle the error if no user with email is found
+	// TODO: verify the password using bcrypt
+	// TODO: handle error if user password doesn't match
+	//
+	// TODO: return user if credentials match
+	return u, nil
+}
