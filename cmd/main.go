@@ -5,8 +5,8 @@ import (
 	"os"
 
 	"github.com/gofiber/fiber/v2"
-	_ "github.com/lib/pq"
 	"github.com/joho/godotenv"
+	_ "github.com/lib/pq"
 	"github.com/nxthxnael/task-api-go/ent"
 	"github.com/nxthxnael/task-api-go/internal/handler"
 	"github.com/nxthxnael/task-api-go/internal/router"
@@ -25,6 +25,8 @@ func setupRoutes(app *fiber.App, client *ent.Client) {
 }
 
 func main() {
+	log.Println("Task API is starting...")
+
 	// loading my .env before reading environment variables
 	err := godotenv.Load()
 	if err != nil {

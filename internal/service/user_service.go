@@ -20,6 +20,11 @@ type CreateUserInput struct {
 	Password  string
 }
 
+type LoginUserInput struct {
+	Email    string
+	Password string
+}
+
 func NewUserService(client *ent.Client) *UserService {
 	return &UserService{client: client}
 }
@@ -59,3 +64,6 @@ func (s *UserService) CreateUser(ctx context.Context, input CreateUserInput) (*e
 		SetPassword(string(hashedPassword)).
 		Save(ctx)
 }
+
+// AuthenticateUser handles all business logic related to a user logging in
+func (s *UserService) AuthenticateUser(ctx context.Context)
