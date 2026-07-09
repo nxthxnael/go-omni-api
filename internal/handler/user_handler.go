@@ -81,6 +81,14 @@ func (h *UserHandler) Login(c *fiber.Ctx) error {
 		})
 	}
 
-	// TODO: call the service layer to authenticate
-	// TODO: if successful , return the user with a 200 OK status
+	// call the service layer to authenticate
+	u, err := h.userService.AuthenticateUser(c.Context(), service.LoginUserInput{})
+	if err != nil {
+		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+			"error": err.Error(),
+		})
+	}
+
+	// if successful , return the user with a 200 OK status
+	return c.Status(fiber.StatusOK).JSON(u)
 }
