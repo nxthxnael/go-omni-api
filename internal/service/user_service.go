@@ -82,9 +82,12 @@ func (s *UserService) AuthenticateUser(ctx context.Context, input LoginUserInput
 		return nil, err
 	}
 
-	// TODO: verify the password using bcrypt
-	// TODO: handle error if user password doesn't match
-	//
-	// TODO: return user if credentials match
+	// verify the password using bcrypt
+	err = bcrypt.CompareHashAndPassword([]byte(u.Password), []byte(input.Password))
+	if err != nil {
+		return nil, errors.New("invalid email or password")
+	}
+
+	// return user if credentials match
 	return u, nil
 }
