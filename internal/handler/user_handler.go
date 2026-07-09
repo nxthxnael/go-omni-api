@@ -68,3 +68,11 @@ func (h *UserHandler) Register(c *fiber.Ctx) error {
 	// return the 201 Created success status along with the user data
 	return c.Status(fiber.StatusCreated).JSON(newUser)
 }
+
+// Login method handles HTTP POST for user login
+func (h *UserHandler) Login(c *fiber.Ctx) error {
+	// TODO: add instance of our request structure
+	// TODO: parse incoming JSON body into the req struct
+	// TODO: call the service layer to authenticate
+	// TODO: if successful , return the user with a 200 OK status
+}
