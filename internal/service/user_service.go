@@ -13,6 +13,7 @@ type UserService struct {
 	client *ent.Client
 }
 
+// CreateUserInput defines the expected JSON input for creating a user
 type CreateUserInput struct {
 	FirstName string
 	LastName  string
@@ -20,6 +21,7 @@ type CreateUserInput struct {
 	Password  string
 }
 
+// CreateUserInput defines the expected JSON input for login
 type LoginUserInput struct {
 	Email    string
 	Password string

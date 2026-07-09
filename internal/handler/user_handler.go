@@ -19,6 +19,12 @@ type RegisterRequest struct {
 	Password  string `json:"password"`
 }
 
+// LoginRequest defines the expected JSON input payload
+type LoginRequest struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
 func NewUserHandler(us *service.UserService) *UserHandler {
 	return &UserHandler{userService: us}
 }
