@@ -12,4 +12,7 @@ func SetupRouter(app *fiber.App, userHandler *handler.UserHandler) {
 
 	// the POST registration route that handles creating a new user
 	v1.Post("/users/register", userHandler.Register)
+
+	// the POST login route that handles authenticating a user
+	v1.Post("/users/login", userHandler.Login)
 }
