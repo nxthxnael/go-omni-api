@@ -71,8 +71,16 @@ func (h *UserHandler) Register(c *fiber.Ctx) error {
 
 // Login method handles HTTP POST for user login
 func (h *UserHandler) Login(c *fiber.Ctx) error {
-	// TODO: add instance of our request structure
-	// TODO: parse incoming JSON body into the req struct
+	// add instance of our request structure
+	var req LoginRequest
+
+	// parse incoming JSON body into the req struct
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"error": "invalid request body",
+		})
+	}
+
 	// TODO: call the service layer to authenticate
 	// TODO: if successful , return the user with a 200 OK status
 }
