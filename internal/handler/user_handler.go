@@ -81,8 +81,13 @@ func (h *UserHandler) Login(c *fiber.Ctx) error {
 		})
 	}
 
+	input := service.LoginUserInput{
+		Email:    req.Email,
+		Password: req.Password,
+	}
+
 	// call the service layer to authenticate
-	u, err := h.userService.AuthenticateUser(c.Context(), service.LoginUserInput{})
+	u, err := h.userService.AuthenticateUser(c.Context(), input)
 	if err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 			"error": err.Error(),
