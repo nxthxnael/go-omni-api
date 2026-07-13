@@ -57,3 +57,5 @@ func (Task) Edges() []ent.Edge {
 		edge.To("tag", Tag.Type),
 	}
 }
+
+//
