@@ -382,10 +382,11 @@ I maintain these standards to keep my codebase clean and professional.
 ### Go Style
 
 - **Format:** Run `go fmt ./...` before every commit
-- **Lint:** Use `golangci-lint` regularly
+- **Lint:** Run the lint target before every commit
   ```bash
-  golangci-lint run ./...
+  make lint
   ```
+  This automatically runs golangci-lint run ./... via my Makefile.
 - **Naming:**
   - Packages: lowercase, single word when possible
   - Functions: CamelCase (exported) or camelCase (private)
